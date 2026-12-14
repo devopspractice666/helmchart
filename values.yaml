@@ -6,9 +6,7 @@ image:
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
-# для приватного ghcr позже:
-# imagePullSecrets:
-#   - name: ghcr-secret
+
 
 service:
   type: ClusterIP
