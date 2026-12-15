@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/devopspractice666/app
-  tag: dev-v0.2.0
+  tag: dev-v0.2.1
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
