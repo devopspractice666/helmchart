@@ -5,9 +5,9 @@ metadata:
   name: {{ .Chart.Name }}
   labels:
     app: {{ .Chart.Name }}
-  {{- if .Values.ingress.tls }}
+  {{- if and .Values.ingress.tls .Values.certManager.enabled }}
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/cluster-issuer: {{ .Values.certManager.issuerName | quote }}
   {{- end }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}

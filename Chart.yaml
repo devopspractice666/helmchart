@@ -1,6 +1,6 @@
 apiVersion: v2
 name: app
-description: GitOps lab chart for devopspractice666/app
+description: Web app chart with nginx sidecar, Azure ExternalSecret and cert-manager issuer
 type: application
 version: 0.1.0
 appVersion: "dev-v0.0.1"

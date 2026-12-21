@@ -1,12 +1,63 @@
 replicaCount: 1
 
-image:
-  repository: ghcr.io/devopspractice666/app
-  tag: dev-v0.2.1
-  pullPolicy: IfNotPresent
-
 imagePullSecrets: []
 
+webapp:
+  image:
+    repository: ghcr.io/devopspractice666/webapp
+    tag: dev-v0.0.1
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
+
+nginx:
+  image:
+    repository: nginx
+    tag: "1.27-alpine"
+    pullPolicy: IfNotPresent
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 50m
+      memory: 64Mi
+  config: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            proxy_pass http://127.0.0.1:8080;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+        }
+    }
+
+secret:
+  name: azure-app-secret
+  key: SECRET
+
+azure:
+  enabled: true
+  vaultUrl: "https://k8sesopractice.vault.azure.net"
+  tenantId: "ce4fe8c3-7620-4469-892f-509e9b1e1401"
+  secretName: SECRET
+  credentialsSecretName: azure-sp-credentials
+  clientIdKey: client-id
+  clientSecretKey: client-secret
+  refreshInterval: 15m
+
+certManager:
+  enabled: false
+  email: mikhail.kazachonak@labinnowise.onmicrosoft.com
+  issuerName: letsencrypt-prod
+  staging: false
 
 service:
   type: ClusterIP
@@ -17,11 +68,3 @@ ingress:
   className: nginx
   host: app.example.com
   tls: false
-
-resources:
-  requests:
-    cpu: 10m
-    memory: 32Mi
-  limits:
-    cpu: 100m
-    memory: 64Mi
