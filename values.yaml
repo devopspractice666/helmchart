@@ -51,11 +51,11 @@ azure:
   credentialsSecretName: azure-sp-credentials
   clientIdKey: client-id
   clientSecretKey: client-secret
-  refreshInterval: 15m
+  refreshInterval: 2h
 
 certManager:
   enabled: false
-  email: mikhail.kazachonak@labinnowise.onmicrosoft.com
+  email: mskazachenok_3_zubovich@mail.ru
   issuerName: letsencrypt-prod
   staging: false
 
